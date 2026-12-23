@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doorstep: what's a short walk from that Atlanta apartment?</title>
+  <meta name="description" content="Type an Atlanta address and see which daily needs are within a 10, 15 or 20 minute walk: supermarket, pharmacy, MARTA, park, doctor, laundromat. Compare two places side by side." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚪</text></svg>" />
+  <script type="module" crossorigin src="/doorstep/assets/index-tszNI83F.js"></script>
+  <link rel="stylesheet" crossorigin href="/doorstep/assets/index-CFFMgAu9.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="panel">
+      <header>
+        <h1>🚪 Doorstep</h1>
+        <p class="tag">Before you sign the lease: what can you actually <b>walk</b> to from that Atlanta address?</p>
+      </header>
+
+      <div class="search">
+        <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Type an address, like 675 Ponce De Leon Ave NE" aria-label="Atlanta address" />
+        <ul id="suggest" role="listbox" hidden></ul>
+        <p id="hint" class="hint">Or click anywhere on the map. Add a second address to compare.</p>
+      </div>
+
+      <div class="controls">
+        <div class="seg" role="radiogroup" aria-label="Walk time">
+          <span>Walk</span>
+          <button data-min="10" role="radio">10 min</button>
+          <button data-min="15" role="radio">15 min</button>
+          <button data-min="20" role="radio">20 min</button>
+        </div>
+        <details class="counts">
+          <summary>What matters to you?</summary>
+          <div id="needs" class="chips"></div>
+        </details>
+      </div>
+
+      <div id="compare" class="compare" hidden></div>
+      <div id="cards" class="cards"></div>
+
+      <div id="empty" class="empty">
+        <p>Try one of these:</p>
+        <div class="examples">
+          <button data-q="675 Ponce De Leon Avenue NE">Ponce City Market area</button>
+          <button data-q="1000 Marietta Street NW">West Midtown</button>
+          <button data-q="2000 Campbellton Road SW">Southwest Atlanta</button>
+        </div>
+      </div>
+
+      <footer>
+        <p>Walk times are estimates: straight-line distance plus 30% for real streets, at an easy pace. They lean long, so a "12 min" is rarely worse.</p>
+        <p>Places and addresses: <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a> release <span id="release"></span>, cleaned for this app (<a href="https://github.com/hoa-git/doorstep#how-the-data-is-cleaned" target="_blank" rel="noopener">how</a>). A listing can be out of date; check before you sign.</p>
+      </footer>
+    </aside>
+    <main id="map" aria-label="Map"></main>
+  </div>
+</body>
+</html>
